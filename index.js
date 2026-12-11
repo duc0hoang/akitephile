@@ -137,13 +137,54 @@ $(document).ready(function () {
             e.classList.remove('hide');
         };
     }
+    setTimeout(function () {
+        $("#cup").addClass("show");
+        $("#cup-mobi").addClass("show");
+    }, 100);
+    const $carousel = $('#home-carousel');
+    $carousel.carousel('pause');
+    setTimeout(function () {
+        $carousel.carousel('cycle');
+        $("#cup").addClass("d-none");
+        $(".right.later").css("z-index", "1");
+    }, 7000);
 
     setTimeout(function () {
-        $(".right.cup").css("display", "none");
-        $(".right.later").css("z-index", "1");
-    }, 5000);
-
+        preLoadImage();
+    }, 2000);
 });
+
+function preLoadImage() {
+    // Prevent duplicate execution within the same browsing session
+    if (sessionStorage.getItem('images_prefetched')) {
+        console.log('Images have already been prefetched.');
+        return;
+    }
+
+    // Send HTTP request to the API to fetch the image list
+    fetch('https://akitephile.com/get-images.php')
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error('API connection error: ' + response.statusText);
+            }
+            return response.json(); // Parse returned JSON data into a JavaScript array
+        })
+        .then((images) => {
+            if (Array.isArray(images) && images.length > 0) {
+                images.forEach((imageUrl) => {
+                    const img = new Image();
+                    img.src = imageUrl; // Browser automatically downloads in background and saves to Cache
+                });
+
+                // Mark as successfully prefetched for the current browsing session
+                sessionStorage.setItem('images_prefetched', 'true');
+                console.log(`Successfully prefetched ${images.length} images.`);
+            }
+        })
+        .catch((error) => {
+            console.error('Failed to fetch image list:', error);
+        });
+}
 
 function goToBambusstadt() {
     window.location = "./bambusstadt.html";
@@ -289,24 +330,25 @@ function initMobile() {
     setTimeout(function () {
         $('#mobile-fun').hide();
         $('#mobile-sad').show();
-        $('#cup-mobi').addClass("opacity-0");
     }, 2000)
     setTimeout(function () {
+        $('#cup-mobi').removeClass("show");
+    }, 3000)
+    setTimeout(function () {
         var language = localStorage.getItem("language");
-        $('#cup-mobi').addClass("d-none");
         if ('EN' === language) {
             $('#mobile-content-en').removeClass("d-none");
         } else {
             $('#mobile-content-vn').removeClass("d-none");
         }
-    }, 3000)
+    }, 6000)
     setTimeout(function () {
         $('#mobile-sad').hide();
         $('#mobile-content-en, #mobile-content-vn, .mobile-content').addClass("d-none");
         $('.mobile-content').removeClass('d-flex');
         $('.mobile-content-carousel').fadeIn('slow');
         $('.mobile-top').show();
-    }, 5000)
+    }, 9000)
 }
 
 function onChangeMobileMenu() {
