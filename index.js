@@ -197,6 +197,10 @@ function goToSignora() {
 function goToTheShowDuplex() {
     window.location = "./theshowduplex.html";
 }
+
+function goToItTakesTwo() {
+    window.location = "./ittakestwo.html";
+}
 function goToSaree() {
     window.location = "./saree.html";
 }
@@ -369,3 +373,8 @@ if (location.href.endsWith('project.html')) {
         $('.mobile-content-carousel.d-lg-none.project-carousel').removeClass('move')
     });
 }
+
+// Detail page: click the current image to open the full image in a new tab
+$(document).on('click', '#mid-carousel .carousel-item.active img', function () {
+    window.open(this.currentSrc || this.src, '_blank');
+});
