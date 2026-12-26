@@ -17,7 +17,7 @@ Tài liệu giữ lại các logic chuẩn đang áp dụng cho các trang dự 
 ## 3. Trang dự án — Mobile (`<!-- Phone -->`, `.container-customer.d-block.d-lg-none`)
 - **Mỗi ảnh 1 dòng**: từng ảnh là `div.col-12.p-0.img-1.pb-2` con trực tiếp của `.row` (không lồng `row m-0`, không chia `col-4`/`col-6`).
 - **Caption nhóm**: ảnh đầu của mỗi nhóm (phòng/tầng) đặt trong `div.col-12.p-0.img-1.pb-2.position-relative`, bên trong gồm `div.col-12.p-0.img-1.pb-2` (chứa `<a><img></a>`) và `.common` đặt ngay sau khung ảnh.
-- **Chữ mô tả xen kẽ**: dùng `div style="text-align: justify" class="vn hide"` và `en hide` (hiển thị theo ngôn ngữ đang chọn, không dùng nút Xem thêm). **Không đặt chữ ở cuối cùng** (sau ảnh cuối); chia các đoạn mô tả cân đối xen giữa các ảnh (linh hoạt độ dài câu và khoảng cách ảnh, không bắt buộc cứng 4 câu / 4 ảnh).
+- **Chữ mô tả xen kẽ**: dùng `div style="text-align: justify" class="vn hide"` và `en hide` (hiển thị theo ngôn ngữ đang chọn, không dùng nút Xem thêm). **Giữ đầy đủ nguyên văn nội dung bài viết như bản desktop** (không tóm tắt, không cắt bớt chữ), chỉ tách các đoạn đặt xen kẽ cân đối giữa các ảnh cho dễ đọc và **không đặt chữ ở cuối cùng** (sau ảnh cuối).
 - **Đồng nhất số lượng ảnh**: toàn bộ ảnh trong folder dự án (trừ ảnh cover dùng cho trang chủ / danh sách dự án / `og:image`) phải xuất hiện đầy đủ và đồng nhất ở cả **bản web (desktop)**, **các trang carousel chi tiết**, và **bản mobile**.
 - **Không cho click ảnh trên mobile**: ảnh đặt trực tiếp trong `div.col-12.p-0.img-1.pb-2`, không bọc thẻ `<a>`.
 
